@@ -14,7 +14,7 @@ extras = ["test"]
 
 [package]
 name        = "canmatrix"
-version     = "1.2.0"
+version     = "1.2.1"
 description = "Automotive Communication Matrix"
 license     = "BSD-2-Clause"
 authors     = ["Eduard Bröcker <eduard@gmx.de>"]
