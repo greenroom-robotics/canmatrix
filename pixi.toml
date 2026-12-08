@@ -1,0 +1,48 @@
+[workspace]
+name = "canmatrix"
+channels = [
+  "az://stgrcondachannel.blob.core.windows.net/general",
+  "https://prefix.dev/conda-forge",
+]
+platforms = ["linux-64", "linux-aarch64"]
+preview = ["pixi-build"]
+requires-pixi = ">=0.84.1"
+
+[dependencies.canmatrix]
+path   = "."
+extras = ["test"]
+
+[package]
+name        = "canmatrix"
+version     = "1.2.0"
+description = "Automotive Communication Matrix"
+license     = "BSD-2-Clause"
+authors     = ["Eduard Bröcker <eduard@gmx.de>"]
+
+[package.build.backend]
+name    = "pixi-build-python"
+version = ">=0.8,<0.9"
+
+[package.host-dependencies]
+python     = ">=3.8"
+setuptools = ">=40.8.0"
+pip        = "*"
+
+[package.run-dependencies]
+python = ">=3.8"
+attrs  = ">=19.2.0"
+click  = "*"
+
+[package.extra-dependencies.test]
+pytest         = "8.*"
+pytest-timeout = "*"
+pytest-cov     = "*"
+parameterized  = "*"
+lxml           = "*"
+openpyxl       = "*"
+xlrd           = "*"
+xlwt           = "*"
+pyyaml         = "*"
+
+[tasks]
+test = "pytest"
